@@ -11,6 +11,7 @@ Skill package 1.2.3 implements the WORKMETHOD.md 1.2 working draft. The format h
 - Label identity is item-level, and joins remain local to one record folder. Related trees, cross-folder joins and general cross-tree duplicate discovery are not implemented by this draft.
 - A connector may not be able to update a file in place. Archive-and-replace is not a default and never applies to immutable entries. Use an authorized method procedure or disclose the gap.
 - A missing required practice can leave derived maintenance incomplete. Keep the saved canonical event and report the missing maintenance; do not claim it ran.
+- An assistant can check which account a connector is signed in as only where the connector reports it, and tells a personal account from a work account only by what it can see. It cannot tell how a folder was shared; a link anyone can open gives access that no one granted to a named person.
 - Each person needs their own assistant account. An entry names who requested an act from the name the person gave or the name the host shows for its user, so on an account several people use it can name the wrong person, and nothing in the format can tell them apart. A shared account is not supported.
 - Host memory does not replace the required work record. Higher-priority host controls still apply; disclose a conflict instead of bypassing it.
 - Assistant vendors and connected services have their own processing, caching and retention policies. Keeping authoritative files in a firm's store does not control those policies.
