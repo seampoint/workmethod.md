@@ -1,6 +1,6 @@
 # Known limits of the working draft
 
-Skill package 1.2.2 implements the WORKMETHOD.md 1.2 working draft. The format has not been ratified as stable. It states instructions for an assistant; installing it does not guarantee compliance or enable capabilities the host lacks.
+Skill package 1.2.3 implements the WORKMETHOD.md 1.2 working draft. The format has not been ratified as stable. It states instructions for an assistant; installing it does not guarantee compliance or enable capabilities the host lacks.
 
 - Reading requires access to the selected stores. Saves require a permitted writer and independent readback. The skill does not install connectors, runtimes or Workbench.
 - Automatic activation for CRM, email, calendar and other connected-system operations is not qualified. Establish the work scope and governing method explicitly. Follow a method-designated canonical system without duplicating its records; the connected system is not certified as a file-format implementation by this draft.
@@ -11,6 +11,7 @@ Skill package 1.2.2 implements the WORKMETHOD.md 1.2 working draft. The format h
 - Label identity is item-level, and joins remain local to one record folder. Related trees, cross-folder joins and general cross-tree duplicate discovery are not implemented by this draft.
 - A connector may not be able to update a file in place. Archive-and-replace is not a default and never applies to immutable entries. Use an authorized method procedure or disclose the gap.
 - A missing required practice can leave derived maintenance incomplete. Keep the saved canonical event and report the missing maintenance; do not claim it ran.
+- Each person needs their own assistant account. An entry names who requested an act from the name the person gave or the name the host shows for its user, so on an account several people use it can name the wrong person, and nothing in the format can tell them apart. A shared account is not supported.
 - Host memory does not replace the required work record. Higher-priority host controls still apply; disclose a conflict instead of bypassing it.
 - Assistant vendors and connected services have their own processing, caching and retention policies. Keeping authoritative files in a firm's store does not control those policies.
 - The example proposal and spreadsheet are intentionally absent. Sample record statements are illustrative history; they are not evidence that the current assistant inspected those missing files.

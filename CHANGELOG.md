@@ -1,5 +1,11 @@
 # Changes
 
+## 1.2.3 who requested an act (unreleased)
+
+- When an assistant writes an entry for an act it did because a person requested it, and that person is neither Actor nor Authority, Source names who requested it, where and when. It uses the name the person gave, or else the name the host shows for its user and says so. It writes names, never email addresses or account identifiers. If the names it can see disagree, including the user a connected service is signed in as, or it cannot tell who requested the act, Source says so and names no one as the requester. Before this, an entry for an assistant's own act named only the assistant, so a record several people share could not say whose work it was.
+- Each person needs their own assistant account. On a shared account an entry can name the wrong person, and the format cannot tell them apart; the known limits now say a shared account is not supported.
+- No field, header or entry format changes. Existing entries stay as written.
+
 ## 1.2.2 working-draft rule change
 
 - Before a consequential act in a run with no person able to answer, the assistant establishes a durable trail: an act entry that a rule in force allows, or the run's output kept for the owner by the host or in a folder a method names. The trail identifies the act, the instruction that authorized it, when it happened and its result. If neither route is available, or the assistant cannot establish that the output is kept, it holds the act and reports the gap. Before this, a run could act on a person's earlier yes and leave nothing in the firm's files or anywhere the owner would see. The rule grants no permission to write an entry or a report file.
