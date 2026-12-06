@@ -45,12 +45,18 @@ Everything else is routine and can go ahead within the rules above.
 
 - The Owner above decides anything within this method's scope.
 - <Any other named person and what they may decide, such as "Alan Park approves security questionnaire answers".>
+- <Cover while someone is away is recorded as a permission naming the delegate, not added here.>
+- <Where authority is kept elsewhere: "Authority source: <the system or table that lists who may approve what, and their limits>".>
 
 ## The record
 
-New commitments, decisions, proposals and corrections go in `record/` beside this file, one entry file each, in the format the WORKMETHOD.md specification describes (https://github.com/seampoint/workmethod.md): with the time, the methods and versions in force, and a source a person can follow. When an assistant brings a decision to someone, their answer is recorded as a decision entry in their name. Give each thing a short Label the first time it is recorded, and reuse that Label in every later entry about it.
+New commitments, decisions, proposals and corrections go in `record/` beside this file, one entry file each, in the format the WORKMETHOD.md specification describes (https://github.com/seampoint/workmethod.md): with the time, the methods and versions in force, and a source a person can follow. When an assistant brings a decision to someone, their answer is recorded as a decision entry in their name. A standing permission someone gives for a class of acts, such as a discount ceiling until month end, is recorded as a permission entry with its terms, and acts that rely on it name it. Give each thing a short Label the first time it is recorded, and reuse that Label in every later entry about it.
 
 <Optional: `Record extension: <name>` adds the fields an application defines, such as `Record extension: Seampoint Language of Work v1`.>
+
+## Sources of record
+
+<Optional. For each fact a rule or decision depends on, the file, system or message that counts as its record: "Prices come from `model.xlsx`, never from the email thread." "Signed scope comes from the countersigned SOW in `contracts/`." An assistant takes the fact from the named source and does not hold work back to confirm it elsewhere.>
 
 ## Keep this folder clean
 

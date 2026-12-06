@@ -1,5 +1,22 @@
 # Changes
 
+## 1.3.0 working-draft rules (proposed)
+
+- Add a `permission` kind for a standing permission given by a named person for a class of acts, with its scope and exclusions in `Terms` and its span in `Window`. A `decision` stays an answer about one item.
+- A permission is in force from its Date until its Window ends or a later entry with the same label replaces or withdraws it; the latest such entry is its current state. A reader that reports a permission as in force names the last entry it read.
+- A permission counts only when its Authority is the method owner or a person the method names for that kind of decision.
+- Add an optional `Terms` field for the scope, conditions, limits and exclusions a person set, in their words, on permission, decision, commitment and change entries.
+- Add an optional `Basis` field naming the permission or decision a `done` entry relied on. An earlier `done` entry is never a basis.
+- Add a "Sources of record" method section naming the file, system or message that counts as the record of a fact.
+- The writer order of optional fields becomes Window, Resurface, Same as, Rule, Terms, Basis, Delegate.
+- Add an optional `Delegate` field on a `permission`, for a person who may decide in the giver's place for a span, such as cover while they are away. The delegate is named for those decisions while the permission is in force; a delegate's own permissions and decisions count only while the delegation is. A delegation for a span is not a method change.
+- Either end of a `Window` may carry a local time on a 24-hour clock. A start without a time begins that day; an end without a time includes the whole day.
+- A person is named for a decision only by a line that gives their full name as able to make it; a line that says they may not make it does not name them.
+- A method may name an `Authority source:` (an approval system's authority table, for example) for authority recorded outside the method. A person the source lists for a decision, within its limits, is named for it; where a source is named, owning the method is not itself authority over items. A reader that cannot read the source lists such a permission as in force only if the source lists the person, and says to check there.
+- Keep the record short: a writer adds a `note` only when it changes what the next reader must know, and routine progress needs no entry.
+- An entry without a Date, a Kind and a Label is not saved.
+- Readers built for 1.2 still read every entry. They treat `permission` as an unknown kind and do not report whether a permission is in force. Package version numbers are unchanged until release.
+
 ## 1.2.0 working-draft rules
 
 - Number rules and keep each number for as long as the rule exists, so overrides, entries and reviews can cite `<method name> rule <n>` reliably.

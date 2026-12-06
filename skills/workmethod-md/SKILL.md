@@ -32,8 +32,9 @@ When you are working on a file open in Word, Excel or PowerPoint, the work's fol
 5. If the user's instruction in the conversation conflicts with a method, say what the method requires and ask which to follow.
 6. If your connector is signed in to a different account from the one holding the folder, say so and stop.
 7. Never decide anything a method reserves for a person, and never make a consequential decision yourself: a price, discount or commercial term; anything sent, shared or promised outside the firm; a hiring, pay or other people decision; anything that cannot be undone. When one comes up, name the decision and the person the methods say makes it (the user, if no method names anyone), give them what they need to decide, and wait for their answer before acting. If the person who asked you is the one who decides, their instruction is their decision. If you cannot tell whether something is such a decision, treat it as one. Record the answer as described in [Keep the record](references/record.md); read it before writing the entry.
-8. A method may name a skill (a practice) to use for some of the work. Use that skill for the steps and the method for the local choices: owners, thresholds, which data counts, what to watch. Wherever an installed skill and a method disagree, follow the method.
-9. A method that says `Retired: do not apply this method` under its title is never applied.
+8. A method may name, in a "Sources of record" section, the file, system or message that counts as the record of a fact. Take that fact from the named source and do not hold work back to confirm it elsewhere; if the source is missing or disagrees with itself, say so.
+9. A method may name a skill (a practice) to use for some of the work. Use that skill for the steps and the method for the local choices: owners, thresholds, which data counts, what to watch. Wherever an installed skill and a method disagree, follow the method.
+10. A method that says `Retired: do not apply this method` under its title is never applied.
 
 ## Before acting
 
@@ -53,7 +54,7 @@ Never edit, rename or delete an entry file, yours or anyone's. To close, correct
 
 ## Route record work
 
-Before adding any entry, read [Keep the record](references/record.md). Also read it before deciding whether completed work needs an entry, when preparing a proposal or a work-result note, when notes or conversation produce new commitments or decisions, when the user changes something you drafted, or when anyone tells you how work is done here (a correction, "always", "never"). It gives the exact entry format, full record reads, label reuse, attribution, extensions and writing rules. Record new commitments and decisions in the record, not only in what you write for the user.
+Before adding any entry, read [Keep the record](references/record.md). Also read it before deciding whether completed work needs an entry, when preparing a proposal or a work-result note, when notes or conversation produce new commitments or decisions, when the user changes something you drafted, or when anyone tells you how work is done here (a correction, "always", "never"). It gives the exact entry format, full record reads, label reuse, attribution, extensions and writing rules. Record new commitments and decisions in the record, not only in what you write for the user. A standing permission for a class of acts is a `permission` entry with its Terms; before acting on one, check it is still in force and name it in the act's `Basis`. An earlier act is never a basis.
 
 ## Route open-item questions
 
