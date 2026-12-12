@@ -1,6 +1,8 @@
 # Changes
 
-## 1.2.3 who requested an act, open-items rules, computed views (unreleased)
+## 1.2.5 who requested an act, open-items rules, computed views
+
+- Packages 1.2.3 and 1.2.4 were never released here. Seampoint Workbench shipped a modified copy of this skill numbered 1.2.4, which does not have the open-items rules below. This package skips both numbers so that a higher number means newer rules.
 
 - When an assistant writes an entry for an act it did because a person requested it, and that person is neither Actor nor Authority, Source names who requested it, where and when. It uses the name the person gave, or else the name the host shows for its user and says so. It writes names, never email addresses or account identifiers. If the names it can see disagree, including the user a connected service is signed in as, or it cannot tell who requested the act, Source says so and names no one as the requester. Before this, an entry for an assistant's own act named only the assistant, so a record several people share could not say whose work it was.
 - Each person needs their own assistant account. On a shared account an entry can name the wrong person, and the format cannot tell them apart; the known limits now say a shared account is not supported.
@@ -12,7 +14,7 @@
 - Due is optional on a `change` to a commitment: leaving the line out keeps the date, and `-` clears it.
 - A `Same as` that names a label itself joined to another label in the folder is a broken join. The reader keeps the entry under its own label and reports it.
 - Entries whose fields are all the same count as one, so an accidental double write is not a tie. The comparison includes fields the reader does not know.
-- A field with nothing after its colon is read as missing. A file whose Date, Due, Window or Resurface is not in the stated form is malformed: the reader reports it and does not count it. Some existing entries, such as a Date with no time or `Due: none`, will now be reported. If such a file could change a list of open items, the reader says the list is incomplete.
+- A field with nothing after its colon is read as missing. A file whose Date, Due, Window or Resurface is not in the stated form is malformed: the reader reports it and does not count it. An entry with no `Method:` line still counts, because that field is optional. Some existing entries, such as a Date with no time or `Due: none`, will now be reported. If such a file could change a list of open items, the reader says the list is incomplete.
 - An application may ship a view computed from methods or records as a specification and test cases instead of code. The assistant writes its own implementation for the run and uses it only if every test case passes; otherwise it builds the view by reading and says it is unverified. A view with anything unread, or uninterpretable in a way that could change the result, is marked incomplete. Applications that ship code are not affected.
 - These changes add one optional header line and no Kind or entry field. Existing entries stay as written, but the rules above can change how a reader reports them.
 
