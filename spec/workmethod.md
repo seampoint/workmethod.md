@@ -50,6 +50,14 @@ Owner: <the one person who decides changes to this method>
 Applies to: this folder and everything below it
 ```
 
+One further header line is optional:
+
+```
+Deciders: <people besides the owner who may accept or reject proposals and corrections, separated by semicolons>
+```
+
+The line lets a reader check who decided (4.4). `Deciders: -` says that only the owner may. Without the line, or with no names after it, readers judge from the method's prose. The line covers proposals and corrections about the method that carries it. One about another method is decided under that method, and a proposal about the work itself by the person the methods name for that decision. The line covers no other kind of decision, and it makes no one a delegate under 3.6 or 4.1.
+
 The owner raises the version number every time a rule or a decision-maker changes, because record entries may name the version in force.
 
 The sections below are recognized by name. All are optional; a method holds only those it needs. `templates/WORKMETHOD-template.md` is the reference layout.
@@ -115,7 +123,7 @@ Each entry conforming to this file format is a new file in the unit's `record/` 
 
 File name: `YYYY-MM-DD-<writer>-<short-slug>.md`. The writer is the assistant's name in lower case, or a person's name when the person asked to record their own act. The slug is two to five words from the Object. If the name exists, add `-2`, `-3`.
 
-Content: one field per line, `Name: value`. These eight fields are required:
+Content: one field per line, `Name: value`. These eight fields are required, except that a `change` to a commitment may leave out Due:
 
 ```
 Date: YYYY-MM-DD HH:MM
@@ -124,9 +132,11 @@ Actor: the named person, or the assistant's name if it did the act
 Object: what was acted on, in a few words, worded the same way each time
 Label: a short stable name, lower case with hyphens, such as renewal-proposal-draft
 Authority: the named person who approved it, or none
-Due: YYYY-MM-DD for a commitment or a change to one, otherwise -
+Due: YYYY-MM-DD for a commitment; on a change to one, the new date, - to clear it, or leave this line out to keep the date; otherwise -
 Source: the file, meeting, email or conversation it came from, in words a person can follow
 ```
+
+A field with nothing after the colon is read as if the line were not there. Only `-` states that there is no value. On a `change`, `-` in Due or Window clears the date, and leaving the line out keeps it. A reader reports a file whose Date, Due, Window or Resurface is not in the form given here as malformed, and does not count it as an entry.
 
 One optional field is recommended:
 
@@ -145,7 +155,7 @@ Same as: the other label, lower case with hyphens
 - `Window` is a span on a commitment, or on a change to one. The start and the end are inclusive. While a reader's date is inside the span, the commitment is in view and is not overdue. After the end, it is overdue. Before the start, it is not yet in view. When the obligation is a span rather than one day, Due stays `-`. When Due is also a date, that date remains the deadline, and the commitment is overdue after it, even inside the span. A change that gives no Window leaves an earlier Window in place; `Window: -` on a change clears it.
 - `Resurface` is the day a pending entry should be raised. It is not a deadline. Due stays `-`. Before that day the pending is open and not yet raised. On or after that day it is raised, and it is not overdue because the day arrived.
 - `Same as` names the label a later entry belongs with, when an earlier entry used a different label and cannot be edited. Readers group the entry with the named label in the same record folder. The field does not close anything and does not change Due.
-- A `Same as` join is one step. It names the item's own label, never a label that is itself joined to another. If the named label appears on no entry in the same record folder, or the entry names its own label, readers ignore the join, keep the entry under its own label and report the broken join. Readers never follow a chain or a loop.
+- A `Same as` join is one step. It names the item's own label, never a label that is itself joined to another. If the named label appears on no entry in the same record folder, or the entry names its own label, readers ignore the join, keep the entry under its own label and report the broken join. If any entry with the named label itself carries a `Same as` naming another label that appears in the folder, the join is broken: readers keep the entry under its own label and report it. This covers chains and loops.
 
 For example, a commitment kept within a span, a pending raised on a stated day, and a later entry joined to an earlier label:
 
@@ -178,7 +188,7 @@ Rule: the rule or rules the act applied, each as <method name> v<number> rule <n
 - A writer adds `Rule` only when the act clearly turned on a specific rule: the act followed it, a person departed from it, or a correction or proposal is about it. A writer never guesses which rule applied, and never lists every rule in force; that is what `Method` is for.
 - A departure from a rule is recorded with the person who decided it as Authority, as for any decision. Following a fixed rule over a nearer rule that conflicts with it is not a departure; the writer records the conflict as a `note` naming both rules.
 
-These fields give a reader dates, joins and rules it can compare, so attention over the record does not depend on reading them out of a sentence. Any other field is allowed. Readers ignore fields they do not know. Writers keep the order above, then these optional fields in the order Window, Resurface, Same as, Rule, then any extension fields where the extension puts them.
+These fields give a reader dates, joins and rules it can compare, so attention over the record does not depend on reading them out of a sentence. Any other field is allowed. Readers ignore fields they do not know, except when they compare entries under 4.3. Writers keep the order above, then these optional fields in the order Window, Resurface, Same as, Rule, then any extension fields where the extension puts them.
 
 - The Date is local time on a 24-hour clock, with nothing after it.
 - Only a person decides. An assistant never makes a decision a method reserves for a person, nor a consequential one (a price or term, anything sent, shared or promised outside the firm, a people decision, anything that cannot be undone); it brings the decision to the person the methods name (the user, if no method names anyone) and waits. If the person who asked is the one who decides, their instruction is their decision. An assistant that cannot tell whether something is such a decision treats it as one.
@@ -187,7 +197,7 @@ These fields give a reader dates, joins and rules it can compare, so attention o
 - When an assistant brings a decision to a person, it records the answer as a `decision` entry with that person as Actor and Authority and, in Source, who asked, where and when; the act then carries that person as its Authority.
 - What notes suggest, or what someone reports a person decided, is a `note` naming who said so until that person confirms it. A `decision` entry counts as someone's yes only when its Source says who asked them, where and when, or quotes their own words of deciding from a message or recording, not someone's notes of them. A method's owner may say by a rule which notes a person wrote or signed count, such as the signed minutes of a pricing meeting; Source then names those notes and the rule, and that is enough.
 - A commitment is recorded only in the name of the person who made it, or the assistant's own for what it will do. Work that waits on someone who has not agreed to it is a `pending` entry: the person waiting is the Actor, and the Object names whom they wait on, for what, and by when.
-- A `change` entry about a commitment gives in Due the commitment's due date after the change; `-` means it no longer has one.
+- A `change` entry about a commitment gives in Due the commitment's due date after the change; `-` means it no longer has one, and a change with no Due leaves the date as it was. Only a change dated at or after the commitment's latest entry applies; a commitment entered again restates its own Due and Window. If changes at the same Date give different values, the reader names them and does not choose between them.
 - Source must be readable by a person. Internal message, session or tool identifiers are not a source.
 - With no person able to answer during a run, directly or through the assistant that asked for the work, as in a scheduled run, an assistant writes no entry, in `record/` or in a system a method designates in its place, whatever this specification would otherwise have it record. An unattended run must not write to a person's record without the person. Section 5 says what the run does instead. An assistant that cannot tell whether a person can answer treats the run this way until one does.
 - A method in force may allow an entry from such a run by a rule that says it applies to such runs, and a rule that lets an act go ahead without asking requires an entry for each act. The entry names the assistant as Actor, that method's owner as Authority and that rule in `Rule`, says in Source that a run with no one present wrote it, or carries the same facts in a system a method designates, and is never a `decision` or a withdrawal.
@@ -200,15 +210,15 @@ Several assistants cannot safely edit one shared register file: some connectors 
 
 A Label identifies one obligation, question, proposal or decision through its history, not an entire project or topic. A separate new obligation gets its own Label even when it arises from an existing decision. For example, a decision about a trip's date and a later commitment to complete the itinerary are separate items. The first entry about an item sets its Label. Every later entry about the same thing reuses it exactly. Before adding an entry, a writer lists the record and reads it: if an entry already records the same act (same Kind and Label, same Actor, same thing done), it adds nothing, while a later act about the same thing (a second decision, a further correction, a change) is a new entry with the same Label; if one describes the same thing under another Label, it reuses that Label.
 
-Before applying status, readers join an entry that carries `Same as` to the named label in the same record folder. The named label is the item. Readers then treat all entries in that folder with the same Kind and joined label as one item, even when two assistants wrote them; when there are several, the latest is its current state. If entries that differ share the latest Date, none of them is: the reader names them and does not choose. A writer gives a later entry of the same Kind and joined label a later minute, so that a reader can tell which came first.
+Before applying status, readers join an entry that carries `Same as` to the named label in the same record folder. The named label is the item. Readers then treat all entries in that folder with the same Kind and joined label as one item, even when two assistants wrote them; when there are several, the latest is its current state. Entries whose fields are all the same, including fields the reader does not know, count as one. For this comparison `-` in Window, Resurface or Same as equals a missing line, except on a `change`. If entries that differ share the latest Date, none of them is: the reader names them and does not choose. A writer gives a later entry of the same Kind and joined label a later minute, so that a reader can tell which came first.
 
 ### 4.4 Status rules
 
 - A `commitment` is open until a `done` entry with the same joined label follows it.
-- A person who drops a commitment closes it with a `done` entry whose Object is `Withdrawn:` followed by the commitment's Object, unchanged, naming that person as Actor and Authority. An assistant writes this only on the word of the person who made the commitment, the person who asked for an assistant's own commitment, the owner of a method in force or a person a method names for it, and never on its own; where a method reserves dropping it to a named person, only on that person's word. The person waiting on a `pending` entry or the owner of a method in force closes a wait that is over the same way, with that entry's Object after `Withdrawn:`. A reader that lists such an entry reports it as withdrawn by its Actor, not completed. A commitment or wait taken up again is a new entry of the same Kind with the same Label, dated after the withdrawal; neither it nor a second withdrawal is a duplicate under 4.3.
+- A person who drops a commitment closes it with a `done` entry whose Object is `Withdrawn:` followed by the commitment's Object, unchanged, naming that person as Actor and Authority. The `done` uses the commitment's label, as any `done` does. An assistant writes this only on the word of the person who made the commitment, the person who asked for an assistant's own commitment, the owner of a method in force or a person a method names for it, and never on its own; where a method reserves dropping it to a named person, only on that person's word. The person waiting on a `pending` entry or the owner of a method in force closes a wait that is over the same way, with that entry's Object after `Withdrawn:`. A reader that lists such an entry reports it as withdrawn by its Actor, not completed. A commitment or wait taken up again is a new entry of the same Kind with the same Label, dated after the withdrawal; neither it nor a second withdrawal is a duplicate under 4.3.
 - A `pending` entry is open until a `done` entry with the same joined label follows it.
 - A `done` follows an item when its Date is the same minute as the item's Date or later, in existing records too. A writer never gives a new commitment or `pending` entry the same Date as a `done` with its joined label; it uses the next minute, so that a reader can always tell which came first.
-- A `proposal` or `correction` is open until a `decision` entry with the same joined label, by the method owner or a person the method names, accepts or rejects it. The decision counts only when its Date is the same moment as that entry or later. A proposal or correction written after the decision is open until a decision dated at or after the later entry. A writer never gives a proposal or correction the same Date as a decision it follows; it uses the next minute, so that a reader can always tell which came first.
+- A `proposal` or `correction` is open until a `decision` entry with the same joined label, by the method owner or a person the method names, accepts or rejects it. A decision by someone who could decide at its Date still counts after the owner or the method changes. When the item is about a method that has a `Deciders:` line (3.2) and the decision's Actor is neither the owner nor on the line, the reader lists the decision and says so. It reports the item as open only when no decision dated at or after it accepts or rejects it, or when it can see that nobody who accepted or rejected it could decide at that Date. The decision counts only when its Date is the same moment as that entry or later. A proposal or correction written after the decision is open until a decision dated at or after the later entry. A writer never gives a proposal or correction the same Date as a decision it follows; it uses the next minute, so that a reader can always tell which came first.
 - A `change` records that a person altered something an assistant drafted; it closes nothing.
 - A `note` is information; it opens nothing.
 
@@ -216,7 +226,7 @@ Before applying status, readers join an entry that carries `Same as` to the name
 
 A method may declare a record extension in its "The record" section, for example `Record extension: Seampoint Language of Work v1`. The declaration applies to the folder and everything below it, like any other rule. An extension adds fields, and may make them required for entries written under it. It cannot remove or redefine the fields in 4.1.
 
-Entries written before an extension was declared stay valid as written. A reader that does not know an extension ignores its fields. A writer that does not know a declared extension writes the required fields of 4.1, says it could not add the extension's fields, and adds a `note` entry saying so if the method asks.
+Entries written before an extension was declared stay valid as written. A reader that does not know an extension ignores its fields, except when it compares entries under 4.3. A writer that does not know a declared extension writes the required fields of 4.1, says it could not add the extension's fields, and adds a `note` entry saying so if the method asks.
 
 ## 5. Hand-off between places
 
@@ -246,6 +256,10 @@ By default the organization owns the attributed record. This specification enabl
 ## 7. Applications
 
 The format is meant to be read by more than the assistant doing the work. Examples: a view of what deserves one person's attention across every method and record they can reach; a review that checks the record against the decisions each method reserves for people; a review of which rules are applied, departed from or corrected, so an owner can see which rules need work; a comparison of assistants working under the same methods. Applications may define their own method sections and record extensions under 3.2 and 4.5. Seampoint Workbench is one such application.
+
+An application may ship a view computed from methods or records as a specification of the view and test cases for it, instead of code. An assistant may then write its own implementation for the run, where it is permitted to run code. It runs the implementation on every test case first, and uses it on real files only if every case passes. The implementation reads only files the run fetched, writes only to the run's scratch space, and is discarded after the run. The assistant builds the view by reading when it cannot run code, is not permitted to, or a test case fails. That is part of this procedure, not a fallback step under section 5. It does not meet a method's rule that requires a tested view; there, the work that needs the view waits.
+
+Passing the test cases does not show that every entry was read. The output names the specification version and says whether the view was computed or built by reading, which is unverified. It names any failed test case, the folders listed, and anything in them that was not read. If the assistant cannot tell that a listing was complete, could not read something in it, or could not interpret something in it that could change the result, it marks the view incomplete and does not say that nothing is open, due or overdue.
 
 ## 8. Open questions
 

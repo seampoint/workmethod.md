@@ -13,6 +13,7 @@ When the steps written here are needed in a second place, or the method no longe
 Method name: <short-name> v<number>
 Owner: <the one person who decides changes to this method>
 Applies to: this folder and everything below it
+Deciders: <optional: people besides the Owner who may accept or reject proposals and corrections to this method, separated by semicolons; delete this line if "Who can decide" says it>
 
 <Keep all three lines directly under the title when writing a new method. Readers also recognize existing headers with Method name and Owner only; a missing Applies to means the file's folder and everything below it, and the reader discloses that assumption. Raise the version number every time a rule or a decision-maker changes. Record entries name the version in force, so a later review knows which rules applied.>
 
